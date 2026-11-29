@@ -72,12 +72,13 @@ dHeader.innerHTML = "duration";
 exHeader.innerHTML = "overall effort (%)";
 exDetsHeader.innerHTML = "exercises per round";
 dateHeader.innerHTML = "date";
+deleteHeader.innerHTML = "delete"
 perfTable.appendChild(tableBody);
 headerRow.append(
+  dateHeader,
   dHeader,
   // rHeader,
   exHeader,
-  dateHeader,
   deleteHeader,
 );
 
@@ -157,7 +158,7 @@ const poper = (list) => {
         verifyWindow.className = "verify-window ";
       };
       del.addEventListener("click", () => getId(perfy._id));
-      dets.append(endurance,  mark,  date);
+      dets.append(date, endurance,  mark);
 
       for (const child of dets.children){
         child.addEventListener("click", () => showDetWindow(perfy, duration))

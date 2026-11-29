@@ -1400,11 +1400,22 @@ right: 5%;
 
   }
 
+  .button-and-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: .5rem;
+  }
+
+  .button-and-count >* {
+    flex: 0 0 30%;
+  }
+
   #add-exercise {
     justify-self: right;
     background-color:wheat;
     padding: .5rem;
-    margin: .5rem;
+    /* margin: .5rem; */
   }
 
   .edit-buttons {

@@ -17,6 +17,8 @@ entryCount.className = "entry-count"
   const filterForm = document.createElement("form")
   filterForm.className = "filter-form"
   const usersFilter = document.createElement("input")
+  const buttonAndCountCont = document.createElement("section")
+  buttonAndCountCont.className = "button-and-count"
   const filterButton = document.createElement("span")
   const addExerciseButton = document.createElement("button")
 addExerciseButton.addEventListener("click", instanceer.shower)
@@ -27,7 +29,8 @@ filterButton.innerHTML = "filter"
 usersFilter.className = "users-filter"
 usersFilter.placeholder = "find a user"
 // filterForm.append(usersFilter)
-userBox.append(addExerciseButton, filterForm, usersHeader, entryCount);
+buttonAndCountCont.append(addExerciseButton, entryCount,)
+userBox.append(buttonAndCountCont, filterForm );
 const table = document.createElement("table");
 const tableBody = document.createElement("tbody");
 const headerRow = document.createElement("tr");
@@ -55,7 +58,7 @@ let users = await getUsers();
 const filterUser = (e) => {
   const filterate = users.filter((user) => user.username.toLowerCase().includes(e.target.value.toLowerCase()))
   console.log(filterate)
-  entryCount.innerHTML = `(${filterate.length})`
+  entryCount.innerHTML = `${filterate.length} users`
     for (let i = 0; i < filterate.length; i++) {
     const usersList = document.createElement("tr");
     usersList.style.backgroundColor = `${i % 2 === 0 ? "white" : "palegreen"}`;
@@ -96,7 +99,7 @@ const filterUser = (e) => {
 }
 
 const usersPage = () => {
-  entryCount.innerHTML = users.length;
+  entryCount.innerHTML = users.length + " users";
 
   const nameHeader = document.createElement("th");
   const emailHeader = document.createElement("th");

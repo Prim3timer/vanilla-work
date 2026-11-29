@@ -1455,7 +1455,7 @@ right: 5%;
 
     
   .button-and-count >:nth-child(1) {
-    flex: 0 0 20%;
+    flex: 0 0 30%;
     background-color: red;
   }
   .button-and-count >:nth-child(2) {

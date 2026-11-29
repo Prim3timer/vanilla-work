@@ -80,7 +80,7 @@ editWindow.append(nameEditLabel, calorieEditLabel, editButtonContainer)
 
 let verifyWindow = document.createElement("div");
 let question = document.createElement("p");
-question.innerHTML = "Are you sure you want to delete this entry?";
+question.innerHTML = "delete entry?";
 
 let verifyWindowButtonCont = document.createElement("article");
 // let alertWindow = document.createElement("p");

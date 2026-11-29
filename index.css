@@ -1519,7 +1519,9 @@ line-height: 20px;
 }
 
 .verify-window {
+  top: 10%;
   max-width: 40%;
+  align-self: center;
 }
 
 

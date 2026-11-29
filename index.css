@@ -1570,15 +1570,8 @@ text-align: center;
 }
 
 .users table {
-  width: 80vw;
-  /* align-self: center; */
-   /* background-color: red; */
-  
+  width: 95vw;
  }
-  .settings {
-    /* background-color: red; */
-  }
-
   .reply {
     /* background-color: gainsboro; */
     position: absolute;

@@ -416,7 +416,7 @@ const homePage = (id) => {
             const date = document.createElement("td");
             date.innerHTML = new Date().toLocaleString("en-US", {
               day: "numeric",
-              month: "long",
+              month: "short",
               year: "numeric",
               // hour: "numeric",
               // minute: "numeric",
@@ -436,7 +436,7 @@ const homePage = (id) => {
   const newRow = document.createElement("tr")
   
   // newRow.append(endurance, roundCount, mark, exDet, date, del.cloneNode(true))
-  newRow.append(endurance, mark, date)
+  newRow.append(date, endurance, mark)
   if (tbody){
     console.log("thers is tbody")
     tbody.appendChild(newRow)
@@ -469,8 +469,8 @@ const homePage = (id) => {
     rHeader,
     exHeader,
     // exDetsHeader,
-    // markHeader,
     dateHeader,
+    // markHeader,
   );
   
     const tbody = document.createElement("tbody")

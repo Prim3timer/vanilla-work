@@ -131,23 +131,20 @@ button {
   
   #go-container {
     display: flex;
-    width: 95%;
+    width: 95vw;
     /* justify-content: flex-start; */
     column-gap: 2rem;
     padding: .5rem 0;
-    
-    /* height: 15rem; */
-    /* background-color: red; */
-    /* margin: .5rem 0; */
+    margin: 0 .5rem;
     position: relative;
     overflow: auto;
-    /* background-color: red;  */
-  top: -10%;
+    top: -10%;
   }
   
   #go {
+    /* background-color: red;  */
     display: flex;
-    overflow: hidden;
+    /* overflow: hidden; */
     white-space: nowrap;
     flex-wrap: nowrap;
     color: darkslateblue;
@@ -157,7 +154,7 @@ button {
    /* font-size: 2rem !important; */
    /* top: -30%; */
    z-index: -1;
-   overflow: auto;
+   /* overflow: auto; */
   }
   
   #go-container>*:nth-child(2) {

@@ -343,8 +343,8 @@ containers.map((container) => {
   }
 })
 
-   history.pushState({id: "login"}, `seleted: "login`, "")
-    localStorage.setItem("current-page", "login")
+  //  history.pushState({id: "login"}, `seleted: "login`, "")
+  //   localStorage.setItem("current-page", "login")
 
 
 submitButton.addEventListener("click", login);

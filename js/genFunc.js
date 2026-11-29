@@ -113,10 +113,7 @@ function ElementCatcher(pages, mainContainer, guestId) {
     
     const roles =  JSON.parse(localStorage.getItem("roles"))
     e.preventDefault();
-    
-    // const result = pages;
-    
-    const oneElement = pages.map( async (content) => {  
+    pages.map( async (content) => {  
       console.log(guestId)
       if (
         guestId 

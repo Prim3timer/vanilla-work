@@ -1401,10 +1401,10 @@ right: 5%;
   }
 
   #add-exercise {
-    /* ba */
+    justify-self: right;
     background-color:wheat;
     padding: .5rem;
-    margin-top: .5rem 0;
+    margin: .5rem;
   }
 
   .edit-buttons {
@@ -1412,15 +1412,20 @@ right: 5%;
   }
 
   #calorie-input {
-    /* background-color: red; */
     width: 4rem;
   }
   
+  .entry-count {
+    /* background-color: red; */
+    margin: .5rem 0;
+    /* font-size: 10rem; */
+    
+  }
   
   
   @media screen and (min-width: 740px) {
     .add-exercise {
-      align-items: center;
+      /* align-items: center; */
       width: 100vw;
     }
 
@@ -1857,7 +1862,7 @@ position: absolute;
   /* position: absolute; */
     justify-self: center;
   top: 90%;
-  width: 90%;
+  width: 100%;
  }
 
 

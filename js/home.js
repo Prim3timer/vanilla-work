@@ -235,8 +235,8 @@ const homePage = (id) => {
               ender.innerHTML = timeClocking(exercisesDuration);
               durationWidth.appendChild(scrubRate)
               setInterval(() => {
-                beginner.innerHTML = timeClocking(sec - interval);
-                scrubRate.style.width = `${((sec - interval) / exercisesDuration) * 100}%`
+                beginner.innerHTML = timeClocking(sec - 1 - interval);
+                scrubRate.style.width = `${((sec - 1 - interval) / exercisesDuration) * 100}%`
               }, 100)
               // nextItem.style.marginLeft = "8rem  "
               // buttonsCont.style.justifyContent = "center"

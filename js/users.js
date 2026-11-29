@@ -17,6 +17,7 @@ const usersHeader = document.createElement("h3");
 // usersHeader.innerHTML = "users";
 usersHeader.className = "users-header"
 const entryCount = document.createElement("h3");
+entryCount.className = "entry-count"
   const filterForm = document.createElement("form")
   filterForm.className = "filter-form"
   const usersFilter = document.createElement("input")
@@ -137,15 +138,15 @@ const usersPage = () => {
     for (let j = 0; j < 4; j++) {
       nameElement.innerHTML = users[i].username;
       rolesElement.innerHTML = Object.keys(users[i].roles).join(", ");
-      // joined.innerHTML = new Date(users[i].joined).toLocaleString("en-US", {
-      //   day: "numeric",
-      //   month: "long",
-      //   year: "numeric",
-      //   hour: "numeric",
-      //   minute: "numeric",
-      //   second: "numeric",
-      // });
-      joined.innerHTML = users[i].email;
+      joined.innerHTML = new Date(users[i].joined).toLocaleString("en-US", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "numeric",
+        second: "numeric",
+      });
+      // joined.innerHTML = users[i].email;
     }
     settingsAnchor.innerHTML = "usersettings";
     settingsAnchor.id = "usersettings";

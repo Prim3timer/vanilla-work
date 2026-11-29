@@ -292,7 +292,7 @@ performanceMain.appendChild(detsWindowCover);
         numberOfExercises.innerHTML = `completed exercises: ${perfy.oneExercise} of ${perfy.exerciseDets.length * perfy.exerciseTimings[4]?.actualRounds}`;
         roundsCompleted.innerHTML = `completed rounds: ${perfy.exerciseDets.length ?  Math.floor(perfy.oneExercise / perfy.exerciseDets.length) : 0} of ${perfy.exerciseTimings[4]?.actualRounds}`
 
-        detsWindow.append(detsInterval, detExDuration, roundsCompleted);
+        detsWindow.append( roundsCompleted, detExDuration, detsInterval);
     
         if (detsWindowCover.children.length) {
           console.log("yes");

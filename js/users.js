@@ -102,7 +102,7 @@ const usersPage = () => {
   const emailHeader = document.createElement("th");
   const joinedHeader = document.createElement("th");
   const settingsHeader = document.createElement("th");
-  nameHeader.innerHTML = "name";
+  nameHeader.innerHTML = "username";
   emailHeader.innerHTML = "roles";
   joinedHeader.innerHTML = "joined";
   settingsHeader.innerHTML = "settings";

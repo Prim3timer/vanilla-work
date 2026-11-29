@@ -261,10 +261,10 @@ const homePage = (id) => {
               const imageName = currentItem.firstElementChild.innerHTML.trim()
               currentItem.style.backgroundImage = `url("images/${imageName.trim()}.gif")`
               // currentItem.style.backgroundSize = "contain"
-              currentItem.appendChild(durationWidthContainer)
               currentItem.style.backgroundColor = "teal";
               currentItem.style.zIndex = pIndex;
               currentItem.classList.replace("exercise", "alt-ex")
+              currentItem.appendChild(durationWidthContainer)
               nextItem.style.zIndex = pIndex - 1
             
          

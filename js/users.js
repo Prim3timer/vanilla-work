@@ -1,10 +1,7 @@
 import myUrl from "./myUrl.js";
 import { mainSettings } from "./userSettings.js";
 import {addExercisePage} from "./addExercise.js";
-import { ElementCatcher, insertSearcher } from "./genFunc.js";
-
-const usersettingsPage = mainSettings();
-console.log(mainSettings());
+import { ElementCatcher} from "./genFunc.js";
 
 const container = [addExercisePage()];
 const userId = localStorage.getItem("workoutUserId")
@@ -14,7 +11,6 @@ const instanceer = new ElementCatcher(container, mainContainer, userId);
 const userBox = document.createElement("div");
 userBox.className = "users";
 const usersHeader = document.createElement("h3");
-// usersHeader.innerHTML = "users";
 usersHeader.className = "users-header"
 const entryCount = document.createElement("h3");
 entryCount.className = "entry-count"
@@ -99,10 +95,6 @@ const filterUser = (e) => {
   }
 }
 
-// const searcher = document.getElementsByClassName("searcher")[0]
-// searcher.addEventListener("input", filterUser)
-
-// usersFilter.addEventListener("input", filterUser)
 const usersPage = () => {
   entryCount.innerHTML = users.length;
 
@@ -156,7 +148,5 @@ const usersPage = () => {
   }
   return userBox;
 };
-
-// getUsers();
 
 export { usersPage, filterUser };

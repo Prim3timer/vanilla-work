@@ -305,10 +305,8 @@ flex-direction: column;
   
 
   .exercise-count {
-    /* position: absolute; */
-    /* top:10rem; */
-    /* background-color: red; */
-    font-size: 1rem  !important;
+    text-align: left !important;
+    font-size: 1.1rem  !important;
     width: 80%;
   }
 

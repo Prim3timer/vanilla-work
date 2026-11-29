@@ -284,12 +284,12 @@ performanceMain.appendChild(detsWindowCover);
         // detsExList.replaceChildren();
         const betweenExes = perfy.exerciseTimings[2].interval;
         const exerciseLength = perfy.exerciseTimings[1].exercisesDuration;
-        // detNumberOfRounds.innerHTML = `number of rounds: ${perfy.exerciseTimings[3].numberOfRounds}`;
+        console.log(perfy)
         detsInterval.innerHTML = `interval b/w exercises: ${timeToText(betweenExes)}`;
         detExDuration.innerHTML = `duration of each exercise: ${timeToText(exerciseLength)}`;
         detsDuration.innerHTML = `${timeToText(duration)}`;
         detsExHeader.innerHTML = `exercises list:`;
-        numberOfExercises.innerHTML = `completed exercises: ${perfy.oneExercise}`;
+        numberOfExercises.innerHTML = `completed exercises: ${perfy.oneExercise} of ${perfy.exerciseDets.length * perfy.exerciseTimings[4]?.actualRounds}`;
         roundsCompleted.innerHTML = `completed rounds: ${perfy.exerciseDets.length ?  Math.floor(perfy.oneExercise / perfy.exerciseDets.length) : 0} of ${perfy.exerciseTimings[4]?.actualRounds}`
 
         detsWindow.append(detsInterval, detExDuration, roundsCompleted);

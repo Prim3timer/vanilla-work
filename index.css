@@ -1405,10 +1405,11 @@ right: 5%;
     align-items: center;
     justify-content: center;
     margin-bottom: .5rem;
+    /* background-color: red; */
   }
 
   .button-and-count >* {
-    flex: 0 0 30%;
+    flex: 0 0 40%;
   }
 
   #add-exercise {
@@ -1443,6 +1444,13 @@ right: 5%;
     .add-exercise-form {
       width: 90vw;
     }
+
+
+    
+  .button-and-count >* {
+    flex: 0 0 20%;
+  }
+
 
     .add-exercise-form >*:nth-child(1) {
   width: 40%;

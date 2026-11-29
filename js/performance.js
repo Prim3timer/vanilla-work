@@ -139,7 +139,7 @@ const poper = (list) => {
       del.className = "delete-performance"
       date.innerHTML = new Date(perfy.date).toLocaleString("en-US", {
         day: "numeric",
-        month: "long",
+        month: "short",
         year: "numeric",
         // hour: "numeric",
         // minute: "numeric",

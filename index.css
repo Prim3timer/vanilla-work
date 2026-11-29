@@ -1405,12 +1405,19 @@ right: 5%;
     align-items: center;
     justify-content: center;
     margin-bottom: .5rem;
+    width: 100vw;
     /* background-color: red; */
   }
 
-  .button-and-count >* {
+  .button-and-count >:nth-child(1) {
     flex: 0 0 40%;
   }
+  
+  .button-and-count>:nth-child(2){
+    flex: 0 0 40%;
+    /* background-color: red; */
+  }
+
 
   #add-exercise {
     justify-self: right;
@@ -1447,7 +1454,11 @@ right: 5%;
 
 
     
-  .button-and-count >* {
+  .button-and-count >:nth-child(1) {
+    flex: 0 0 20%;
+    background-color: red;
+  }
+  .button-and-count >:nth-child(2) {
     flex: 0 0 20%;
   }
 

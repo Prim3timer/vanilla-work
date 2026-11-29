@@ -55,7 +55,7 @@ forgotPasswordLink.className = "forgot-password";
 forgotPasswordLink.id = "forgot-password"
 forgotPasswordLink.innerHTML = "forgot password";
 forgotPasswordLink.href = "";
-loginLinks.append(forgotPasswordLink);
+
 const signUpLink = document.createElement("a");
 signUpLink.className = "reg-link";
 signUpLink.href = "";

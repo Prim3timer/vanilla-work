@@ -99,6 +99,7 @@ const homePage = (id) => {
         const newP = document.createElement("div");
         newP.className = "exercise";
         const exerciseHeader = document.createElement("p")
+      exerciseHeader.href = ""
         const exGif = document.createElement("img")
         
         

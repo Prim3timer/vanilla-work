@@ -96,7 +96,7 @@ const containers = [
   analyticsPage()
 ];
 
-const instanceer = new ElementCatcher(containers, mainContainer, guestId);
+const instanceer = new ElementCatcher(containers, mainContainer, localStorage.getItem("workoutUserId"));
 
 const navContFirst = document.getElementsByClassName("nav-cont-first")[0]
 
@@ -146,6 +146,7 @@ const handleRefresh = async () => {
     // repopulate the exercise setup form fields
     for (let i = 1; i < navbar.children.length; i++){
   navbar.children[i].style.display = "inline"
+  navbar.children[i].href = ""
   if (navbar.children[i].id == currentPageInnerText){
     navbar.children[i].style.textDecoration = "underline"
   }
@@ -216,12 +217,13 @@ const login = async (e) => {
   
     const reply = await response.json();
 
-
+console.log(reply)
     if (reply.verified === false){
       resetMessage.innerHTML = "unverified. Open the email sent to you from Uthokoii or reset your password"
       // resetMessage.style.color = "red"
     }
     else if (reply.id) {
+      localStorage.setItem("roles", JSON.stringify(reply.roles))
       greeting.innerHTML = `hi, ${reply.name}`;
       // searcher.classList.replace("no-searcher", "searcher")
          navFirst.style.display = "none"
@@ -229,7 +231,7 @@ const login = async (e) => {
          getData(reply.id)
     for (let i = 1; i < navbar.children.length; i++){
             navbar.children[i].style.textDecoration = "none"
-
+      navbar.children[i].href = ""
       navbar.children[i].style.display = "inline"
       navbar.children[i].addEventListener("click", instanceerInner.shower)
     }
@@ -255,22 +257,16 @@ const login = async (e) => {
     tbody.replaceChildren()
     tbody.appendChild(headerRow)
     }
-    // repopulate the performance table.
- 
-    // performancePage().addEventListener("click", instanceer.shower);
-    localStorage.setItem("roles", JSON.stringify(reply.roles))
- 
-   // remove the email parameter from the url
-   const url = new URL(window.location.href)
-   url.searchParams.delete("email")
-   url.searchParams.delete("prompt")
-   url.searchParams.delete("elapsed")
- 
 
-  // window.history.replaceState({}, document.title, url.toString())
-        return;
-      } else {
-        // homePage().style.textDecoration = "underline"
+    
+    // remove the email parameter from the url
+    const url = new URL(window.location.href)
+    url.searchParams.delete("email")
+    url.searchParams.delete("prompt")
+    url.searchParams.delete("elapsed")
+    
+    return;
+  } else {
         mainContainer.appendChild(homePage());  
         return;
       }
@@ -284,7 +280,6 @@ const login = async (e) => {
   }
   finally {
     replyElement.innerHTML = ""
-    // window.location.reload()
   }
 };
 
@@ -348,7 +343,8 @@ containers.map((container) => {
   }
 })
 
-
+   history.pushState({id: "login"}, `seleted: "login`, "")
+    localStorage.setItem("current-page", "login")
 
 
 submitButton.addEventListener("click", login);
@@ -443,6 +439,7 @@ const getToHomePage = (e) => {
   mainContainer.firstElementChild.replaceWith(loginPage());
   localStorage.removeItem("workoutUserId");
   localStorage.removeItem("current-page");
+  localStorage.removeItem("roles")
   greeting.innerHTML = "";
   addArray.length = 0
 

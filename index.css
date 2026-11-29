@@ -1442,6 +1442,7 @@ right: 5%;
 .exercise-table {
   width: 80%;
   max-width: 800px;
+  align-self: center;
 }
 
 

@@ -69,7 +69,7 @@ tableBody.className = "performance-tbody"
 
 dHeader.innerHTML = "duration";
 // rHeader.innerHTML = "rounds completed";
-exHeader.innerHTML = "overall effort (%)";
+exHeader.innerHTML = "completion (%)";
 exDetsHeader.innerHTML = "exercises per round";
 dateHeader.innerHTML = "date";
 deleteHeader.innerHTML = "delete"

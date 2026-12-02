@@ -1415,13 +1415,13 @@ right: 5%;
   
   .button-and-count>:nth-child(2){
     flex: 0 0 40%;
-    /* background-color: red; */
   }
-
-
+  
+  
   #add-exercise {
     justify-self: right;
     background-color:wheat;
+    flex: 0 0 50%;
     padding: .5rem;
     /* margin: .5rem; */
   }
@@ -1451,6 +1451,10 @@ right: 5%;
     .add-exercise-form {
       width: 90vw;
     }
+
+      #add-exercise {
+    flex: 0 0 30%;
+  }
 
 
     

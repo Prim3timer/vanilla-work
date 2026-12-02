@@ -72,7 +72,7 @@ const genFilter = (filterate) => {
       rolesElement.innerHTML = Object.keys(filterate[i].roles).join(", ");
       joined.innerHTML = new Date(filterate[i].joined).toLocaleString("en-US", {
         day: "numeric",
-        month: "long",
+        month: "short",
         year: "numeric",
         hour: "numeric",
         minute: "numeric",

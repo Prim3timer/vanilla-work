@@ -7,7 +7,7 @@ const firstCont = document.createElement("div");
 const homePage = (id) => {
   let ID;
   let sec = 0;
-  const condo = localStorage.getItem("workoutUserId")
+
   const firstContent = document.createElement("p");
   const durationWidthContainer = document.createElement("div");
   durationWidthContainer.className = "duration-width-container"
@@ -19,8 +19,7 @@ const homePage = (id) => {
   const ender = document.createElement("p");
   beginner.className = "beginner";
   ender.className = "ender";
-  
-  // durationWidth.append(scrubRate)
+
   durationWidthContainer.append(beginner, durationWidth, ender)
   firstCont.className = "home";
   firstCont.id = "home-page";
@@ -140,11 +139,6 @@ const homePage = (id) => {
       statusContainer.id = "status-container";
       statusContainer.append(dashboard);
       
-      // clock.style.display = "flex";
-      // clock.style.border = "2px solid brown";
-      
-      // clock.className = "indicator";
-      // clock.id = "clock";
       rounder.className = "indicator";
       rounder.id = "round";
       cycle.innerHTML = sec;
@@ -201,9 +195,6 @@ const homePage = (id) => {
           formerItem.classList.replace("alt-ex","exercise")
           formerItem.style.zIndex = pIndex - 3;
           durationWidthContainer.remove()
-          // currentItem.classList.replace("alt-ex", "exercise")
-          // exerciseCont.style.justifyContent = "center"
-          // exerciseCont.style.backgroundColor = "yellow"
           
           jogup.style.transitionProperty = "scale width flexWidth";
           jogup.style.transform = "scale(2)";
@@ -238,13 +229,6 @@ const homePage = (id) => {
                 beginner.innerHTML = timeClocking(sec - 1 - interval);
                 scrubRate.style.width = `${((sec - 1 - interval) / exercisesDuration) * 100}%`
               }, 100)
-              // nextItem.style.marginLeft = "8rem  "
-              // buttonsCont.style.justifyContent = "center"
-              // the current excercise is currentItem
-              // currentItem.style.position = "relative";
-              // It is used to make the current excersise appear above
-              //  previous and next excercises
-              // currentItem.style.left = `${sec * Math.sin(sec * 4 * Math.PI)}px
               
               
               const exerciseIndex = exercise.indexOf(currentItem.innerHTML);

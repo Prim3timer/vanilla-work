@@ -52,6 +52,10 @@ const users = await getUsers();
 
 const genFilter = (filterate) => {
     entryCount.innerHTML = filterate.length + " users";
+
+
+
+  table.insertBefore(headerRow, tableBody);
    for (let i = 0; i < filterate.length; i++) {
     const usersList = document.createElement("tr");
     usersList.style.backgroundColor = `${i % 2 === 0 ? "white" : "palegreen"}`;
@@ -74,19 +78,20 @@ const genFilter = (filterate) => {
         day: "numeric",
         month: "short",
         year: "numeric",
-        hour: "numeric",
-        minute: "numeric",
-        second: "numeric",
+        // hour: "numeric",
+        // minute: "numeric",
+        // second: "numeric",
       });
     }
     settingsAnchor.innerHTML = "usersettings";
     settingsAnchor.id = "usersettings";
     settingsAnchor.addEventListener("click", instanceer.shower);
     usersList.append(nameElement, rolesElement, joined, settingsElement);
+    // tableBody.appendChild(usersList);
     for (let j = 0; j <= users.length; j++){
-      table.children[i]?.remove()
+      tableBody.children[i]?.remove()
     }
-      table.append(usersList)
+      tableBody.append(usersList)
   }
 }
 
@@ -97,7 +102,7 @@ const filterUser = (e) => {
 }
 
 const usersPage = () => {
-  const nameHeader = document.createElement("th");
+      const nameHeader = document.createElement("th");
   const emailHeader = document.createElement("th");
   const joinedHeader = document.createElement("th");
   const settingsHeader = document.createElement("th");
@@ -106,12 +111,12 @@ const usersPage = () => {
   joinedHeader.innerHTML = "joined";
   settingsHeader.innerHTML = "settings";
   headerRow.append(nameHeader, emailHeader, joinedHeader, settingsHeader);
-  tableBody.appendChild( headerRow);
+  // tableBody.appendChild( headerRow);
   table.appendChild(tableBody);
   userBox.appendChild(table);
-  
-  
   genFilter(users)
+  
+  
   return userBox;
 };
 

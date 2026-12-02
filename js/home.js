@@ -346,14 +346,9 @@ const homePage = (id) => {
               rounder.style.borderTop = "2px solid brown";
               rounder.style.borderTop = "2px solid brown";
               rounder.style.flex = "0 1 40%";
-              // rounder.style.backgroundColor = "gold";
-              // rounder.style.transitionDelay = '.1s'
       
               dashboard.style.transitionProperty = "flex";
               dashboard.style.transitionDuration = "1.2s";
-              // dashboard.transitTimingFunction = 'ease-in'
-              // dashboard.style.flex = "0 1 20%";
-              // dashboard.style.transitionDelay = '.2s'
             }
           }, 1000);
         });
@@ -424,9 +419,6 @@ const homePage = (id) => {
             });
             del.style.fontSize = "1.5rem";
         
-            // const removeVerifier = () => {
-            //   verifyWindow.className = "no-veriy-window";
-            // };
             del.innerHTML = `<i class="fa-solid fa-trash"></i>`;
   console.log(performancePage())
   
@@ -435,7 +427,6 @@ const homePage = (id) => {
   
   const newRow = document.createElement("tr")
   
-  // newRow.append(endurance, roundCount, mark, exDet, date, del.cloneNode(true))
   newRow.append(date, endurance, mark)
   if (tbody){
     console.log("thers is tbody")

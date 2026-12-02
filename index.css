@@ -1406,7 +1406,7 @@ right: 5%;
     justify-content: center;
     margin-bottom: .5rem;
     width: 100vw;
-    /* background-color: red; */
+    padding: .5rem 0;
   }
 
   .button-and-count >:nth-child(1) {

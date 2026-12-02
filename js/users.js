@@ -28,7 +28,7 @@ filterButton.className = "filter-button"
 filterButton.innerHTML = "filter"
 usersFilter.className = "users-filter"
 usersFilter.placeholder = "find a user"
-// filterForm.append(usersFilter)
+
 buttonAndCountCont.append(addExerciseButton, entryCount,)
 userBox.append(buttonAndCountCont, filterForm );
 const table = document.createElement("table");
@@ -36,30 +36,23 @@ const tableBody = document.createElement("tbody");
 const headerRow = document.createElement("tr");
 
 const containers = [mainSettings()];
-
-const userSettingsId = localStorage.getItem("userSettingsId")
-
 const getUsers = async () => {
   const response = await fetch(`${myUrl}/workout-users`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
     },
-  
   });
   const users = await response.json()
   return users
-
-
 }
 
-let users = await getUsers();
+const users = await getUsers();
 
-const filterUser = (e) => {
-  const filterate = users.filter((user) => user.username.toLowerCase().includes(e.target.value.toLowerCase()))
-  console.log(filterate)
-  entryCount.innerHTML = `${filterate.length} users`
-    for (let i = 0; i < filterate.length; i++) {
+
+const genFilter = (filterate) => {
+    entryCount.innerHTML = filterate.length + " users";
+   for (let i = 0; i < filterate.length; i++) {
     const usersList = document.createElement("tr");
     usersList.style.backgroundColor = `${i % 2 === 0 ? "white" : "palegreen"}`;
     const nameElement = document.createElement("td");
@@ -91,16 +84,19 @@ const filterUser = (e) => {
     settingsAnchor.addEventListener("click", instanceer.shower);
     usersList.append(nameElement, rolesElement, joined, settingsElement);
     for (let j = 0; j <= users.length; j++){
-      // console.log(table.children[j])
       table.children[i]?.remove()
     }
       table.append(usersList)
   }
 }
 
-const usersPage = () => {
-  entryCount.innerHTML = users.length + " users";
+const filterUser = (e) => {
+  const filterate = users.filter((user) => user.username.toLowerCase().includes(e.target.value.toLowerCase()))
+  genFilter(filterate)
+   
+}
 
+const usersPage = () => {
   const nameHeader = document.createElement("th");
   const emailHeader = document.createElement("th");
   const joinedHeader = document.createElement("th");
@@ -115,40 +111,7 @@ const usersPage = () => {
   userBox.appendChild(table);
   
   
-  for (let i = 0; i < users.length; i++) {
-    const usersList = document.createElement("tr");
-    usersList.style.backgroundColor = `${i % 2 === 0 ? "white" : "palegreen"}`;
-    const nameElement = document.createElement("td");
-    const joined = document.createElement("td");
-    const rolesElement = document.createElement("td");
-    const settingsElement = document.createElement("td");
-    const settingsAnchor = document.createElement("a");
-    
-    const instanceer = new ElementCatcher(containers, mainContainer, users[i]._id);
-    settingsElement.addEventListener("click", () => {
-      localStorage.setItem("userSettingsId", users[i]._id);
-      localStorage.setItem("user", JSON.stringify(users[i]))
-    });
-    settingsElement.appendChild(settingsAnchor);
-    for (let j = 0; j < 4; j++) {
-      nameElement.innerHTML = users[i].username;
-      rolesElement.innerHTML = Object.keys(users[i].roles).join(", ");
-      joined.innerHTML = new Date(users[i].joined).toLocaleString("en-US", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        hour: "numeric",
-        minute: "numeric",
-        second: "numeric",
-      });
-      // joined.innerHTML = users[i].email;
-    }
-    settingsAnchor.innerHTML = "usersettings";
-    settingsAnchor.id = "usersettings";
-    settingsAnchor.addEventListener("click", instanceer.shower);
-    usersList.append(nameElement, rolesElement, joined, settingsElement);
-    table.append(usersList);
-  }
+  genFilter(users)
   return userBox;
 };
 

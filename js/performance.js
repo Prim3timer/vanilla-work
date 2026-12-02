@@ -1,4 +1,4 @@
-import { timeToText, showDetWindow} from "./genFunc.js";
+import { showDetWindow} from "./genFunc.js";
 import myUrl from "./myUrl.js";
 
 
@@ -128,11 +128,8 @@ const poper = (list) => {
       const endurance = document.createElement("td");
   
       endurance.innerHTML = timeClocking(duration);
-      const roundCount = document.createElement("td");
-      // roundCount.innerHTML = `${perfy.exerciseDets.length ?  Math.floor(perfy.oneExercise / perfy.exerciseDets.length) : 0} of ${perfy.exerciseTimings[4]?.actualRounds}`; ;
       const mark = document.createElement("td");
       const exDet = document.createElement("td");
-      // mark.innerHTML = `${perfy.oneExercise ? parseFloat(perfy.oneExercise / (perfy.exerciseDets.length * user.workSettings.numberOfRounds) * 100).toFixed(2) : 0}`;
       mark.innerHTML = parseFloat(perfy.mark).toFixed(2);
       exDet.innerHTML = `${perfy.exerciseDets.length}`;      const date = document.createElement("td");
       const del = document.createElement("td");
@@ -206,7 +203,6 @@ const getData = async (id) => {
   });
   const users = await response2.json();
   const user = users.find((user) => user._id == id);
-  // globalUser = user;
   if (user){
     yesButton.addEventListener("click", deleteEntry);
     let perfData = await getPerformance();

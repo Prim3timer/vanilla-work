@@ -53,9 +53,9 @@ const users = await getUsers();
 const genFilter = (filterate) => {
     entryCount.innerHTML = filterate.length + " users";
 
-
-
-  table.insertBefore(headerRow, tableBody);
+    
+    tableBody.replaceChildren()
+    table.insertBefore(headerRow, tableBody);
    for (let i = 0; i < filterate.length; i++) {
     const usersList = document.createElement("tr");
     usersList.style.backgroundColor = `${i % 2 === 0 ? "white" : "palegreen"}`;
@@ -88,15 +88,14 @@ const genFilter = (filterate) => {
     settingsAnchor.addEventListener("click", instanceer.shower);
     usersList.append(nameElement, rolesElement, joined, settingsElement);
     // tableBody.appendChild(usersList);
-    for (let j = 0; j <= users.length; j++){
-      tableBody.children[i]?.remove()
-    }
+
       tableBody.append(usersList)
   }
 }
 
 const filterUser = (e) => {
   const filterate = users.filter((user) => user.username.toLowerCase().includes(e.target.value.toLowerCase()))
+  console.log(filterate)
   genFilter(filterate)
    
 }
@@ -111,7 +110,6 @@ const usersPage = () => {
   joinedHeader.innerHTML = "joined";
   settingsHeader.innerHTML = "settings";
   headerRow.append(nameHeader, emailHeader, joinedHeader, settingsHeader);
-  // tableBody.appendChild( headerRow);
   table.appendChild(tableBody);
   userBox.appendChild(table);
   genFilter(users)

@@ -23,10 +23,7 @@ const timeClocking = (sec) => {
 };
 
 const windowCloser = () => {
-  // verifyWindow.className = "no-verify-window";
-  if (verifyWindow.className === "verify-window") {
-   verifyWindow.classList.replace("verify-window", "no-verify-window");
-}
+  verifyWindow.className = "no-verify-window";
 }
 const userId = localStorage.getItem("workoutUserId");
 

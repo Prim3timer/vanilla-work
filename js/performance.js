@@ -24,6 +24,7 @@ const timeClocking = (sec) => {
 
 const windowCloser = () => {
   verifyWindow.className = "no-verify-window";
+  // verifyWindow.style.position = "absolute";
 }
 const userId = localStorage.getItem("workoutUserId");
 

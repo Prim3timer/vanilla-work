@@ -740,8 +740,9 @@ color: white;
   /* background-color: red; */
  }
 
- .no-verify-window {
+ .no-verify-window {  
   visibility: hidden;
+  position: absolute;
  }
 
 
@@ -752,6 +753,8 @@ color: white;
   /* background-color: red; */
   width: 80%;
  }
+
+
 
  .verify-button-cont button {
   display: flex;

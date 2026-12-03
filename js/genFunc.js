@@ -266,7 +266,7 @@ performanceMain.appendChild(detsWindowCover);
         closure.className = "closure"
         closure.addEventListener("click", () => {
           // detsWindow.className = "no-verify-window";
-          detsWindowCover.className = "no-verify-window";
+          detsWindowCover.className = "no-dets-verify-window";
         });
         closure.style.position = "abolute";
         closure.innerHTML = `<i class="fa-solid fa-x"></i>`;

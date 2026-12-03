@@ -708,6 +708,13 @@ font-size: 1.2rem;
   /* height: 100%; */
  }
 
+ .no-dets-verify-window {
+  display: none;
+  position: absolute;
+  /* top: 20%; */
+  /* z-index: 10000; */
+ }
+
  .closure {
   display: flex;
   align-items: center;
@@ -742,7 +749,7 @@ color: white;
 
  .no-verify-window {  
   visibility: hidden;
-  position: absolute;
+  /* position: absolute; */
  }
 
 

@@ -78,9 +78,9 @@ deleteHeader.innerHTML = "delete"
 perfTable.appendChild(tableBody);
 headerRow.append(
   dateHeader,
+  exHeader,
   dHeader,
   // rHeader,
-  exHeader,
   deleteHeader,
 );
 
@@ -157,7 +157,7 @@ const poper = (list) => {
         verifyWindow.className = "verify-window ";
       };
       del.addEventListener("click", () => getId(perfy._id));
-      dets.append(date, endurance,  mark);
+      dets.append(date, mark, endurance);
 
       for (const child of dets.children){
         child.addEventListener("click", () => showDetWindow(perfy, duration))

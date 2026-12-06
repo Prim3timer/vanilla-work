@@ -3,7 +3,7 @@ import myUrl from "./myUrl.js";
 
 
 
-const entryCount = document.createElement("span");
+const entryCount = document.createElement("h4");
 entryCount.className = "perf-entry-count"
 
 const timeClocking = (sec) => {
@@ -125,7 +125,7 @@ const poper = (list) => {
       tableBody.appendChild(dets);
       const perfy = list[i];
       const { duration } = perfy.exerciseTimings[0];
-        entryCount.innerHTML = `${list.length} entries`;
+        entryCount.innerHTML = `${list.length} entries`; 
 
       const endurance = document.createElement("td");
   

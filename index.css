@@ -1449,6 +1449,13 @@ right: 5%;
     /* font-size: 10rem; */
     
   }
+
+  .perf-entry-count {
+    /* background-color: red; */
+    margin-bottom: 1rem;
+    /* font-size: 10rem; */
+    
+  }
   
   
   @media screen and (min-width: 740px) {

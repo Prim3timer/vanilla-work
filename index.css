@@ -749,7 +749,7 @@ color: white;
 
  .no-verify-window {  
   visibility: hidden;
-  /* position: absolute; */
+  position: absolute;
  }
 
 
@@ -795,7 +795,7 @@ table th {
   align-self: flex-start;
   /* background-color: red; */
   width: 140vw;
-  margin: .5rem;
+  /* margin: .5rem; */
  }
 
  .users {

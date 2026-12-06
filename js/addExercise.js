@@ -38,7 +38,7 @@ const exHeaderRow = document.createElement("tr")
 const nameCell = document.createElement("th")
 nameCell.innerHTML = "exercise name"
 const caloriesCell = document.createElement("th")
-caloriesCell.innerHTML = "calories burned / min"
+caloriesCell.innerHTML = "calories burned / 30sec"
 caloriesCell.colSpan = 2
 exHeaderRow.append(nameCell, caloriesCell)
 
@@ -47,7 +47,7 @@ exHeaderRow.append(nameCell, caloriesCell)
 let itemId = ""
 
 const editWindow = document.createElement("form")
-editWindow.className = "no-verify-window"
+editWindow.className = "no-dets-verify-window"
 const nameEditLabel = document.createElement("label")
 nameEditLabel.innerHTML = "exercise name"
 const nameEditInput = document.createElement("input")
@@ -72,7 +72,7 @@ nameEditLabel.append(breaker2, nameEditInput)
 
 cancelButton.addEventListener("click", (e) => {
   e.preventDefault()
-  editWindow.classList.replace("verify-window", "no-verify-window")
+  editWindow.classList.replace("verify-window", "no-dets-verify-window")
 })
 
 editWindow.append(nameEditLabel, calorieEditLabel, editButtonContainer)
@@ -85,7 +85,7 @@ question.innerHTML = "delete entry?";
 let verifyWindowButtonCont = document.createElement("article");
 // let alertWindow = document.createElement("p");
 
-verifyWindow.className = "no-verify-window";
+verifyWindow.className = "no-dets-verify-window";
 
 verifyWindowButtonCont.className = "verify-button-cont";
 let noButton = document.createElement("button");
@@ -101,7 +101,7 @@ exerciseMain.appendChild(editWindow)
 
 
 const windowCloser = () => {
-  verifyWindow.className = "no-verify-window";
+  verifyWindow.className = "no-dets-verify-window";
 }
 
 noButton.addEventListener("click", windowCloser);
@@ -159,7 +159,7 @@ const deleteExercise = async () => {
      if (response){
        const filterate = exerciseList.filter((exercise) => exercise._id !== itemId)
        populate(filterate)
-       verifyWindow.classList.replace("verify-window", "no-verify-window")
+       verifyWindow.classList.replace("verify-window", "no-dets-verify-window")
            alertWindow.innerHTML = "exercise deleted"
       alertWindow.className = "verify-window"
       setTimeout(() => {
@@ -214,13 +214,13 @@ const populate = (list) => {
     listLength.innerHTML = `Total exercises: ${list.length}`
     editCell.addEventListener("click", () => {
       itemId = list[i]._id
-      editWindow.classList.replace("no-verify-window", "verify-window")
+      editWindow.classList.replace("no-dets-verify-window", "verify-window")
       nameEditInput.value = list[i].name
       calorieEditInput.value = list[i].calories
     })
 
     deleteCell.addEventListener("click", () => {
-      verifyWindow.classList.replace("no-verify-window", "verify-window")
+      verifyWindow.classList.replace("no-dets-verify-window", "verify-window")
       itemId = list[i]._id
     })
       exCaloriesCell.innerHTML = list[i].calories

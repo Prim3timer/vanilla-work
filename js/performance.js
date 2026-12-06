@@ -23,7 +23,8 @@ const timeClocking = (sec) => {
 };
 
 const windowCloser = () => {
-  verifyWindow.className = "no-verify-window";
+  verifyWindow.classList.replace("verify-window", "no-dets-verify-window");
+  // verifyWindow.className = "no-verify-window";
   // verifyWindow.style.position = "absolute";
 }
 const userId = localStorage.getItem("workoutUserId");
@@ -144,9 +145,9 @@ const poper = (list) => {
         // second: "numeric",
       });
       const removeVerifier = () => {
-        verifyWindow.classList.replace("verify-window", "no-verify-window");
+        verifyWindow.classList.replace("verify-window", "no-dets-verify-window");
       };
-      yesButton.addEventListener("click", removeVerifier)
+      yesButton.addEventListener("click", windowCloser);
       del.innerHTML = `<i class="fa-solid fa-trash"></i>`;
       del.style.fontSize = "1.5rem";
   

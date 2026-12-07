@@ -160,6 +160,7 @@ const poper = (list) => {
       dets.append(date, mark, endurance);
 
       for (const child of dets.children){
+        child.href = "#";
         child.addEventListener("click", () => showDetWindow(perfy, duration))
       }
       dets.append(del);

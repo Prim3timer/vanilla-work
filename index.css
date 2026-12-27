@@ -923,6 +923,28 @@ text-align: center;
   display: none;
 }
 
+ .analytics {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     flex-direction: column;
+     /* justify-content: center; */
+     width: 70vw;
+     /* height: 50hv; */
+     /* overflow: auto; */
+    }
+    
+    .analytics-header {
+      text-align: center;
+      margin: 1rem 0;
+      
+    }
+    
+    .analytics-window {
+
+  height: 60vh;
+  width: 40vw;
+}
 
 #status-container {
   display: flex;
@@ -932,6 +954,68 @@ text-align: center;
   min-width: 95vw;
   overflow: visible;
   height: 35vh;
+}
+
+.y-axis {
+  position: relative;
+  z-index: 100;
+  height: 60vh;
+  left: -100%;
+  width: 0vw;
+  border: 2px solid green;
+  transform: rotate(180deg);
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  /* transform: translateY(-100%); */
+}
+
+.bar-dets {
+  white-space: nowrap;
+  transform: rotate(180deg);
+  /* font-size: 4rem; */
+  margin-left: 1.5rem;
+  /* color: red; */
+
+
+}
+
+.x-axis {
+  position: relative;
+  width: 50vw;
+  transform: rotate(180deg);
+  border: 2px solid blue;
+  z-index: 100;
+  height: 0vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+top: 50%;
+  width: 50vw;
+}
+
+.bar-dets {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -6%;
+  row-gap: .5rem;  
+  /* justify-content: center; */
+  /* transform: rotate(180deg) */
+}
+
+.bar-one {
+  /* margin-top: -40%; */
+  width: 2rem;
+  background-color: pink;
+  height: 70vh;
+}
+
+.bar-date {
+  /* margin-top: 10rem;  */
+
+  /* background-color: red; */
 }
 
 
@@ -1308,106 +1392,12 @@ position: absolute;
     font-size: 1.2rem;
   }
 
-  .analytics {
-    overflow: auto;
-  }
-
-  .y-axis {
-    display: flex;
-    /* top: 1rem; */
-    flex-direction: column;
-    /* margin-top: 2rem; */
-    /* background-color: red; */
-    overflow: visible;
-    position: absolute;
-    /* float: left; */
-    /* height: 40vh; */
-    border-right: 4px solid yellowgreen;
-  width: 2rem;
-    height: 60vh;
-    /* z-index: -1; */
-  }
-
-  .y-axis-label {
-    position: absolute;
-    /* margin-top: 1rem; */
-    top: -1.5rem;
-    left: 2%;
-    /* margin: .5rem 0; */
-    /* background-color: red; */
-  }
-
-  .x-axis-label {
-position: absolute;
-/* margin-top: 1rem; */
-/* top: 5px; */
-right: 5%;
-    /* margin: -5rem 0 0 .5rem; */
-  }
-
-  .bars {
-
-    background-color: lightblue;
-    width: 30px;
-  }
-  
-  
-  .above-x {
-  display: grid;
-  position: relative;
-  /* top:40%; */
-  /* column-gap: 4rem; */
-  /* border-bottom: 4px solid yellow; */
-  top: 40%;
-  grid-template-columns: repeat(10, 1fr);
-  padding-left: 2rem;
-  margin-left: 2rem;
-  border-bottom: 4px solid black;
-  width: 80vw;
-}
-
-.x-axis {
-  /* border-left: 80px; */
-  padding-left: 2rem;
-  /* margin-top: 2rem; */
-  /* border-left: 4px solid yellow; */
-  position:relative;
-  top: 40%;
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  align-items: flex-end;
-    flex-direction: row;
-    margin-left: 2rem;
-    width: 80vw;
-    /* background-color: red; */
-  }
-  
-  
-  
-  .x-entries {
-    /* background-color: red; */
-    /* height: 4rem; */
-    /* position: relative; */
-    /* top: 100%; */
-    width: 5rem;
-    
-  }
-  
-  .y-entries {
-  /* background-color: red; */
-  position: relative;
-  z-index: 100000;
-  /* margin-left: -3rem; */
-  width: 8rem;
+ 
 
 
-}
 
-.analytics-header {
-  text-align: center;
-  /* translate: ; */
 
-  }
+
 
   .button-and-count {
     display: flex;
@@ -1471,6 +1461,13 @@ right: 5%;
       #add-exercise {
     flex: 0 0 30%;
   }
+
+  .analytics {
+    /* background-color: red; */
+    width: 80vw;
+    height: 60vh;
+  }
+
 
 
     

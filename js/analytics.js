@@ -16,10 +16,16 @@ yValue2.className = "bar-dets"
 yValue2.innerHTML = "02"
 yValue3.className = "bar-dets"
 yValue3.innerHTML = "03"
-const analyticsWindow = document.createElement("canvas")
+const analyticsWindow = document.createElement("div")
+const theCanvas = document.createElement("canvas")
+theCanvas.className = "the-canvas"
 
 analyticsWindow.className = "analytics-window"
-// analyticsWindow.append(analyticsHeader)
+
+analyticsWindow.append(theCanvas)
+theCanvas.style.minWidth = "90vw"
+// theCanvas.style.backgroundColor = 'red'
+
 
 const barDets = document.createElement("div")
 
@@ -76,11 +82,13 @@ const populateAnalytics = async () => {
 const config = {
     type: "bar",
     data: {labels: ["2026-07-29", "2026-08-12", "2026-09-02", "2026-07-29", "2026-08-12", "2026-09-02"], 
-        datasets: [{label: "Calories burned", data: [3.5, 2.6, 7.0, 23.5, 2.6, 7.0]}]
+        datasets: [{label: "Calories burned", data: [3.5, 2.6, 7.0, 23.5, 2.6, 7.0]}],
+        width:[ "50px"],
+        backgroundColor:[ "red"]
     }
 }
 
-const calorieChart = new Chart(analyticsWindow, config)
+const calorieChart = new Chart(theCanvas, config)
 
     console.log(userData)
 }

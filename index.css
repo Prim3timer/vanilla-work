@@ -924,14 +924,14 @@ text-align: center;
 }
 
  .analytics {
-     display: flex;
+     /* display: flex; */
      align-items: center;
      justify-content: center;
      flex-direction: column;
      /* justify-content: center; */
-     width: 70vw;
+     /* width: 90vw; */
      /* height: 50hv; */
-     /* overflow: auto; */
+     overflow: auto;
     }
     
     .analytics-header {
@@ -941,9 +941,11 @@ text-align: center;
     }
     
     .analytics-window {
-
-  height: 60vh;
-  width: 40vw;
+      margin: 0 .5rem;
+display: flex;
+/* background-color: red; */
+width: 40rem;
+  height: 80%;
 }
 
 #status-container {
@@ -1441,14 +1443,35 @@ position: absolute;
   }
 
   .perf-entry-count {
-    /* background-color: red; */
     margin-bottom: 1rem;
     /* font-size: 10rem; */
     
   }
   
-  
+  .the-canvas {
+    display: flex;
+    /* background-color: red; */
+    /* align-items: flex-start;
+    justify-content: flex-start; */
+    height: 70vh !important;
+    width: 240vw !important;
+  }  
   @media screen and (min-width: 740px) {
+
+.analytics-window {
+  align-items: center;
+  height: 100vh; 
+  /* background-color: blue; */
+  overflow: auto;
+  margin: auto;
+}
+
+    .the-canvas {
+  height: 70vh !important;
+  max-width: 40vw !important;
+  /* background-color: red; */
+}
+
     .add-exercise {
       /* align-items: center; */
       width: 100vw;
@@ -1465,7 +1488,7 @@ position: absolute;
   .analytics {
     /* background-color: red; */
     width: 80vw;
-    height: 60vh;
+    height: 90vh;
   }
 
 

@@ -62,7 +62,7 @@ xAxis.className = "x-axis"
 
 
 const userId = localStorage.getItem("workoutUserId")
-const populateAnalytics = async () => {
+const populateAnalytics = async (userId) => {
     const response = await fetch(`${myUrl}/performance`, {
         method: "GET",
         headers: {
@@ -81,15 +81,14 @@ const populateAnalytics = async () => {
     const exData = await exResponse.json()
     
     console.log(userData)
-//     const getExDets = userData.map((exDets) => {
-//    return  exData.map((ex) => {
-//         const exObj = exDets.exerciseDets.find((exName) => exName == ex.name)
-//         console.log(exObj)
-//         exDets.exerciseDets = exObj
-//     })
-//     //   return  exDets
-//     })
-//     console.log(getExDets)
+    const getExDets = userData.map((exDets) => {
+        const {exerciseDets} = exData
+        exData.map((data) => {
+
+        })
+  return exDets.exerciseDets
+    })
+    console.log(getExDets)
 
 
  
@@ -101,7 +100,8 @@ const config = {
             barThickness: 20,
             backgroundColor: ["dodgerblue"],
             borderColor: ["darkblue"],
-            borderWidth: 1
+            borderWidth: 1,
+            // marginBarLength: 4
         },
         // {label: "caloreis burned", data: [2,4,5,6,7,12,10, 5,9, 30,20, 40, 25],
         //     barThickness: 15,
@@ -116,17 +116,16 @@ const config = {
 }
 
 const calorieChart = new Chart(theCanvas, config)
-
-    console.log(userData)
 }
 
-populateAnalytics()
 
+populateAnalytics(userId)
 
 
 console.log(userId)
 const analyticsPage = () => {
+    // calorieChart.destroy()
     analytics.append(analyticsWindow)
         return analytics
 }
-export {analyticsPage}
+export {analyticsPage, populateAnalytics}

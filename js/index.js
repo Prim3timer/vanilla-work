@@ -9,7 +9,7 @@ import { forgotPage } from "./forgotPassword.js";
 import { loginPage } from "./login.js";
 import { mainSettings } from "./userSettings.js";
 import { addExercisePage, filterExerciseList } from "./addExercise.js";
-import { analyticsPage } from "./analytics.js";
+import { analyticsPage, populateAnalytics } from "./analytics.js";
 
 console.log(loginPage())
 const greeting = document.getElementsByClassName("greeting")[0];
@@ -216,8 +216,6 @@ const login = async (e) => {
     });
   
     const reply = await response.json();
-
-console.log(reply)
     if (reply.verified === false){
       resetMessage.innerHTML = "unverified. Open the email sent to you from Uthokoii or reset your password"
       // resetMessage.style.color = "red"
@@ -225,10 +223,10 @@ console.log(reply)
     else if (reply.id) {
       localStorage.setItem("roles", JSON.stringify(reply.roles))
       greeting.innerHTML = `hi, ${reply.name}`;
-      // searcher.classList.replace("no-searcher", "searcher")
          navFirst.style.display = "none"
          const instanceerInner = new ElementCatcher(containers, mainContainer, reply.id);
          getData(reply.id)
+         populateAnalytics(reply.id)
     for (let i = 1; i < navbar.children.length; i++){
             navbar.children[i].style.textDecoration = "none"
       navbar.children[i].href = ""

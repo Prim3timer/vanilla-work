@@ -943,9 +943,10 @@ text-align: center;
     .analytics-window {
       margin: 0 .5rem;
 display: flex;
-/* background-color: red; */
+display: flex;
+align-items: center;
 width: 40rem;
-  height: 80%;
+  height: 100%;
 }
 
 #status-container {

@@ -77,15 +77,40 @@ const populateAnalytics = async () => {
         }
     })
     const exData = await exResponse.json()
-    console.log(exData)
+    
+    console.log(userData)
+    // const getExDets = userData.map((exDets) => {
+    //     exData.map((data) => {
+    //         exDets.exerciseDets.map((exName) => {
+    //             if (exDets )
+    //         })
+    //     })
+    // //   return  exDets
+    // })
+    // console.log(getExDets)
 
+
+ 
 const config = {
     type: "bar",
-    data: {labels: ["2026-07-29", "2026-08-12", "2026-09-02", "2026-07-29", "2026-08-12", "2026-09-02"], 
-        datasets: [{label: "Calories burned", data: [3.5, 2.6, 7.0, 23.5, 2.6, 7.0]}],
-        width:[ "50px"],
-        backgroundColor:[ "red"]
-    }
+    data: {labels: userData.map((item) => item.date.substring(0, 10)), 
+        datasets: [
+            {label: "completion (%)", data: userData.map((item) => item.mark),
+            barThickness: 15,
+            backgroundColor: ["dodgerblue"],
+            borderColor: ["darkblue"],
+            borderWidth: 1
+        },
+        // {label: "caloreis burned", data: [2,4,5,6,7,12,10, 5,9, 30,20, 40, 25],
+        //     barThickness: 15,
+        //     backgroundColor: ["darkgreen"],
+        //     borderColor: ["yellow"],
+        //     borderWidth: 1
+
+        // }
+
+    ],
+}
 }
 
 const calorieChart = new Chart(theCanvas, config)

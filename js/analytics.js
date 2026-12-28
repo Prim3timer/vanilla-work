@@ -8,6 +8,26 @@ analyticsHeader.className = "analytics-header"
 analyticsHeader.style.marginTop = "10rem"
 
 
+const analyticsWindow = document.createElement("div")
+const theCanvas = document.createElement("canvas")
+theCanvas.className = "the-canvas"
+
+analyticsWindow.className = "analytics-window"
+
+analyticsWindow.append(theCanvas)
+theCanvas.style.minWidth = "90vw"
+// theCanvas.style.backgroundColor = 'red'
+
+
+const barDets = document.createElement("div")
+
+barDets.className = "bar-dets"
+
+const bar1 = document.createElement("p")
+const barDate = document.createElement("p")
+barDate.className = "bar-date"
+    
+
 const userId = localStorage.getItem("workoutUserId")
 const populateAnalytics = async (userId) => {
     const response = await fetch(`${myUrl}/performance`, {

@@ -7,6 +7,8 @@ analyticsHeader.innerHTML = "analytics"
 analyticsHeader.className = "analytics-header"
 analyticsHeader.style.marginTop = "10rem"
 
+
+
 const yValue = document.createElement("p")
 const yValue2 = document.createElement("p")
 const yValue3 = document.createElement("p")
@@ -79,15 +81,15 @@ const populateAnalytics = async () => {
     const exData = await exResponse.json()
     
     console.log(userData)
-    // const getExDets = userData.map((exDets) => {
-    //     exData.map((data) => {
-    //         exDets.exerciseDets.map((exName) => {
-    //             if (exDets )
-    //         })
-    //     })
-    // //   return  exDets
-    // })
-    // console.log(getExDets)
+//     const getExDets = userData.map((exDets) => {
+//    return  exData.map((ex) => {
+//         const exObj = exDets.exerciseDets.find((exName) => exName == ex.name)
+//         console.log(exObj)
+//         exDets.exerciseDets = exObj
+//     })
+//     //   return  exDets
+//     })
+//     console.log(getExDets)
 
 
  
@@ -96,7 +98,7 @@ const config = {
     data: {labels: userData.map((item) => item.date.substring(0, 10)), 
         datasets: [
             {label: "completion (%)", data: userData.map((item) => item.mark),
-            barThickness: 15,
+            barThickness: 20,
             backgroundColor: ["dodgerblue"],
             borderColor: ["darkblue"],
             borderWidth: 1

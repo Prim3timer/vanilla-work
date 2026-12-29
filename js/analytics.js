@@ -16,8 +16,6 @@ analyticsWindow.className = "analytics-window"
 
 analyticsWindow.append(theCanvas)
 theCanvas.style.minWidth = "90vw"
-// theCanvas.style.backgroundColor = 'red'
-
 
 const barDets = document.createElement("div")
 
@@ -48,35 +46,62 @@ const populateAnalytics = async (userId) => {
     const exData = await exResponse.json()
     
     console.log(userData)
-    const getExDets = userData.map((exDets) => {
-        const {exerciseDets} = exData
-        exData.map((data) => {
-
+    const getCalTotals = userData.map((exDets) => {
+        const {exerciseDets, exerciseTimings, oneExercise} = exDets
+        // console.log(exDets)
+       const objing =  exData.filter((data) => {
+            const newObj = exerciseDets.find((exName) => exName == data.name)
+            return newObj
         })
-  return exDets.exerciseDets
+        const targetStike = objing.map((obj) => {
+            const calCal = (obj.calories * exerciseTimings[1].exercisesDuration * exerciseTimings[3].numberOfRounds) / 60
+            
+            return {...obj, calories: calCal}
+        })
+        let totalCals = targetStike.reduce((a, b) => {return a + b.calories}, 0)
+        if (oneExercise % exerciseDets.length > 0){
+            const remainder = oneExercise % exerciseDets.length
+            exerciseDets.length = remainder
+            const extraObj = exData.filter((data) => {
+            const newObj = exerciseDets.find((exName) => exName == data.name)
+            return newObj
+        })
+        const extraStike = extraObj.map((item) => {
+            const extraCal = (item.calories * exerciseTimings[1].exercisesDuration) / 60
+            return {...item, calories: extraCal}
+        })
+
+        const moreCals = extraStike.reduce((a, b) => {return a + b.calories}, 0)
+        totalCals += moreCals 
+        console.log(moreCals)
+            
+        }
+
+  return parseFloat(totalCals).toFixed(2)
     })
-    console.log(getExDets)
 
+    console.log(getCalTotals)
 
+const completions = userData.map((item) => item.mark)
  
 const config = {
     type: "bar",
     data: {labels: userData.map((item) => item.date.substring(0, 10)), 
         datasets: [
-            {label: "completion (%)", data: userData.map((item) => item.mark),
+            {label: "completion (%)", data: completions,
             barThickness: 20,
-            backgroundColor: ["dodgerblue"],
+            backgroundColor: ["navy"],
             borderColor: ["darkblue"],
             borderWidth: 1,
             // marginBarLength: 4
         },
-        // {label: "caloreis burned", data: [2,4,5,6,7,12,10, 5,9, 30,20, 40, 25],
-        //     barThickness: 15,
-        //     backgroundColor: ["darkgreen"],
-        //     borderColor: ["yellow"],
-        //     borderWidth: 1
+        {label: "caloreis", data: getCalTotals,
+            barThickness: 15,
+            backgroundColor: ["darkgreen"],
+            borderColor: ["yellow"],
+            borderWidth: 1
 
-        // }
+        }
 
     ],
 }

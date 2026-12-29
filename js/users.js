@@ -82,6 +82,7 @@ const genFilter = (filterate) => {
         // minute: "numeric",
         // second: "numeric",
       });
+      // joined.innerHTML = filterate[i]._id
     }
     settingsAnchor.innerHTML = "usersettings";
     settingsAnchor.id = "usersettings";
